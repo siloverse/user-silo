@@ -1,11 +1,12 @@
 [versions]
-siloverse-messaging = "1.1.0"
+siloverse-messaging = "1.2.0"
 siloverse-openapi = "0.1.0"
 
 [libraries]
 flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
 postgresql = { module = "org.postgresql:postgresql" }
 
+siloverse-messaging-flyway = { module = "io.github.siloverse:messaging-flyway", version.ref = "siloverse-messaging" }
 siloverse-messaging-core = { module = "io.github.siloverse:messaging-core", version.ref = "siloverse-messaging" }
 siloverse-messaging-rabbitmq = { module = "io.github.siloverse:messaging-rabbitmq", version.ref = "siloverse-messaging" }
 siloverse-messaging-spring = { module = "io.github.siloverse:messaging-spring", version.ref = "siloverse-messaging" }
@@ -20,6 +21,7 @@ spring-security-test = { module = "org.springframework.security:spring-security-
 [bundles]
 siloverse-messaging = [
     "siloverse-messaging-core",
+    "siloverse-messaging-flyway",
     "siloverse-messaging-rabbitmq",
     "siloverse-messaging-spring"
 ]
