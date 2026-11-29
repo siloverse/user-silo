@@ -3,6 +3,7 @@ package io.github.siloverse.user.config
 import com.rabbitmq.client.Connection
 import io.github.siloverse.messaging.core.consumer.ConsumerRegistry
 import io.github.siloverse.messaging.core.dispatch.MessageDispatcher
+import io.github.siloverse.messaging.flyway.MessagingSchemaMigration
 import io.github.siloverse.messaging.core.naming.MessageNameRegistry
 import io.github.siloverse.messaging.core.transport.MessageTransport
 import io.github.siloverse.messaging.core.transport.PayloadSerializer
@@ -31,6 +32,7 @@ import org.springframework.core.env.Environment
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.transaction.support.TransactionTemplate
 import tools.jackson.databind.ObjectMapper
+import javax.sql.DataSource
 
 
 @Configuration
@@ -39,6 +41,11 @@ import tools.jackson.databind.ObjectMapper
     MessagingLibraryConfiguration::class,
 )
 class MessagingConfiguration {
+
+    // -- the library's own tables: created and upgraded by the library ------
+    @Bean(initMethod = "migrate")
+    fun messagingSchema(dataSource: DataSource): MessagingSchemaMigration =
+        MessagingSchemaMigration(dataSource)
 
     // -- broker connection: config in, library handles the rest --------------
     @Bean
